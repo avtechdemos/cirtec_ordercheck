@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS — Order Entry</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="mast" id="mast">
+    <div class="mast-menu" id="mastMenu">
+        <button type="button" class="mast-menu-btn" id="mastMenuBtn" title="Toggle navigation" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+    <div class="mast-sep-left"></div>
+    <div class="mast-location">
+        <div class="mast-location-label" id="mastLocationLabel">Brooklyn Park</div>
+    </div>
+    <div class="mast-title">
+        <span class="mast-title-label">Cirtec Management System</span>
+    </div>
+    <div class="mast-user">
+        <div class="mast-user-label" id="mastUserLabel">Jordan Hale</div>
+    </div>
+    <div class="mast-sep-right"></div>
+    <div class="mast-ai">
+        <button type="button" class="mast-ai-btn" id="mastAiBtn" title="Ask AI" aria-label="Ask AI">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+        </button>
+    </div>
+    <div class="mast-help" id="mastHelp">
+        <button type="button" class="mast-help-btn" id="mastHelpBtn" title="Help" aria-label="Open help">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <div class="mast-help-popup" id="mastHelpPopup">
+            <div class="mast-help-popup-bar"></div>
+            <div class="mast-help-popup-body" id="helpBody"></div>
+        </div>
+    </div>
+</div>
+
+<div class="deck" id="deck">
+    <div class="nav-panel hidden" id="deckNav">
+        <div class="nav-inner">
+            <div class="nav-header">Navigation</div>
+            <div class="nav-body">
+                <button type="button" class="nav-item active" data-nav="queue" id="navQueue">
+                    <span class="nav-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="M8 4v4"/></svg>
+                    </span>
+                    <span>Work Queue</span>
+                </button>
+                <button type="button" class="nav-item" data-nav="completed" id="navCompleted">
+                    <span class="nav-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    </span>
+                    <span>Completed</span>
+                </button>
+            </div>
+            <div class="nav-footer">
+                <button type="button" class="nav-item" data-nav="settings" id="navSettings">
+                    <span class="nav-item-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </span>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="deck-main" id="deckMain" role="main"></div>
+
+    <aside class="ai-drawer" id="aiDrawer" aria-label="Ask AI">
+        <div class="ai-drawer-h">
+            <span>Ask AI</span>
+            <button type="button" class="btn btn-ghost" id="aiDrawerClose">Close</button>
+        </div>
+        <div class="ai-drawer-body" id="aiDrawerBody"></div>
+        <div class="ai-drawer-foot">
+            <input type="text" id="aiChatInput" placeholder="Ask about this PO…" autocomplete="off">
+            <button type="button" class="btn btn-primary" id="aiChatSend">Send</button>
+        </div>
+    </aside>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
